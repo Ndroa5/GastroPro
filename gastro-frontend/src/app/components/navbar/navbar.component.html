@@ -1,0 +1,55 @@
+<nav class="navbar" [class.scrolled]="scrolled">
+  <a routerLink="/home" class="logo">
+    <mat-icon class="logo-icon">restaurant_menu</mat-icon>
+    <span class="logo-text">GastroPro</span>
+  </a>
+
+  <div class="nav-links">
+    <a routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+    <a routerLink="/products" routerLinkActive="active">Products</a>
+
+    @if (authService.isLoggedIn()) {
+      <a routerLink="/cart" routerLinkActive="active" class="cart-link">
+        <mat-icon [matBadge]="cartCount$ | async" matBadgeColor="warn" matBadgeSize="small">shopping_cart</mat-icon>
+        Cart
+      </a>
+      <a routerLink="/orders" routerLinkActive="active">My Orders</a>
+    }
+
+    @if (authService.isAdmin()) {
+      <a routerLink="/admin" routerLinkActive="active" class="admin-link">
+        <mat-icon>admin_panel_settings</mat-icon>
+        Admin
+      </a>
+    }
+  </div>
+
+  <div class="spacer"></div>
+
+  <div class="auth-section">
+    @if (authService.isLoggedIn()) {
+      <button class="user-btn" [matMenuTriggerFor]="userMenu">
+        <span class="avatar">{{ initials }}</span>
+        <span class="user-role">{{ displayName }}</span>
+        <mat-icon>expand_more</mat-icon>
+      </button>
+      <mat-menu #userMenu="matMenu">
+        <button mat-menu-item routerLink="/profile">
+          <mat-icon>person</mat-icon>
+          <span>My Profile</span>
+        </button>
+        <button mat-menu-item routerLink="/orders">
+          <mat-icon>receipt_long</mat-icon>
+          <span>My Orders</span>
+        </button>
+        <button mat-menu-item (click)="logout()">
+          <mat-icon>logout</mat-icon>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    } @else {
+      <a routerLink="/login" class="btn-login">Login</a>
+      <a routerLink="/register" class="btn-register">Register</a>
+    }
+  </div>
+</nav>

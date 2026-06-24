@@ -1,0 +1,79 @@
+<div class="products-page">
+  <h1>Products ({{ products.length }})</h1>
+
+  <div class="filters">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search products</mat-label>
+      <input matInput [(ngModel)]="searchQuery" (keyup.enter)="onSearch()" placeholder="Search by name...">
+      <button mat-icon-button matSuffix (click)="onSearch()">
+        <mat-icon>search</mat-icon>
+      </button>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Category</mat-label>
+      <mat-select [value]="selectedCategory" (selectionChange)="onCategoryChange($event.value)">
+        <mat-option [value]="null">All Categories</mat-option>
+        @for (cat of categories; track cat.id) {
+          <mat-option [value]="cat.id">{{ cat.name }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Sort by</mat-label>
+      <mat-select [value]="sortOption" (selectionChange)="onSortChange($event.value)">
+        <mat-option value="">Default</mat-option>
+        <mat-option value="price,asc">Price: Low to High</mat-option>
+        <mat-option value="price,desc">Price: High to Low</mat-option>
+        <mat-option value="name,asc">Name: A-Z</mat-option>
+        <mat-option value="name,desc">Name: Z-A</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  @if (products.length > 0) {
+    <div class="products-grid">
+      @for (product of products; track product.id; let i = $index) {
+        <mat-card class="product-card" [style.animation-delay]="(i * 0.08) + 's'">
+          <div class="product-img-wrap">
+            <img [src]="product.imageUrl" [alt]="product.name" class="product-img" (error)="onImageError($event)">
+          </div>
+          <mat-card-content>
+            <p class="category">{{ product.categoryName }}</p>
+            <h3>{{ product.name }}</h3>
+            <p class="description">{{ product.description | slice:0:80 }}...</p>
+            <p class="price">{{ product.price | currency }}</p>
+            <p class="stock" [class.low]="product.stockQuantity < 5">
+              @if (product.stockQuantity > 0) {
+                {{ product.stockQuantity }} in stock
+              } @else {
+                Out of stock
+              }
+            </p>
+          </mat-card-content>
+          <mat-card-actions>
+            <a mat-button color="primary" [routerLink]="['/products', product.id]">Details</a>
+            <button mat-raised-button color="accent" (click)="addToCart(product)" [disabled]="product.stockQuantity === 0">
+              <mat-icon>add_shopping_cart</mat-icon> Add to Cart
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <mat-icon>search_off</mat-icon>
+      <p>No products found</p>
+    </div>
+  }
+
+  <mat-paginator
+    [length]="totalElements"
+    [pageSize]="size"
+    [pageIndex]="page"
+    [pageSizeOptions]="[6, 12, 24]"
+    (page)="onPageChange($event)"
+    showFirstLastButtons>
+  </mat-paginator>
+</div>

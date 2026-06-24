@@ -1,0 +1,26 @@
+.footer {
+  background: #1B4332;
+  color: rgba(255,255,255,0.7);
+  padding: 40px 32px;
+  margin-top: auto;
+}
+
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #D4A017;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.footer-brand p { font-size: 0.85rem; }
+.footer-copy p { font-size: 0.85rem; }

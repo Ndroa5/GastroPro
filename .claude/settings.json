@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://localhost:8080/api/products?page=0'&'size=6)",
+      "Bash(python3 -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(f'Products loaded: {len\\(data[\\\\\"content\\\\\"]\\)}'\\); [print\\(f' - {p[\\\\\"name\\\\\"]} \\({p[\\\\\"categoryName\\\\\"]}\\) \\\\${p[\\\\\"price\\\\\"]}'\\) for p in data['content']]\")",
+      "Bash(python -c \"import sys,json; data=json.load\\(sys.stdin\\); print\\(f'Products loaded: {len\\(data[\\\\\"content\\\\\"]\\)}'\\); [print\\(f' - {p[\\\\\"name\\\\\"]} \\({p[\\\\\"categoryName\\\\\"]}\\) \\\\${p[\\\\\"price\\\\\"]}'\\) for p in data['content']]\")",
+      "Bash(curl -s -o /dev/null -w \"HTTP %{http_code}\" -H \"Origin: http://localhost:4200\" http://localhost:8080/api/products)",
+      "Bash(curl -s -D- -H \"Origin: http://localhost:4200\" http://localhost:8080/api/products)"
+    ]
+  }
+}

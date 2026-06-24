@@ -1,0 +1,73 @@
+<div class="dashboard">
+  <h1>Admin Dashboard</h1>
+
+  <div class="stats-grid">
+    <mat-card class="stat-card">
+      <mat-icon>inventory_2</mat-icon>
+      <div class="stat-info">
+        <h3>{{ totalProducts }}</h3>
+        <p>Total Products</p>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon>receipt_long</mat-icon>
+      <div class="stat-info">
+        <h3>{{ totalOrders }}</h3>
+        <p>Total Orders</p>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card">
+      <mat-icon>people</mat-icon>
+      <div class="stat-info">
+        <h3>{{ totalUsers }}</h3>
+        <p>Total Users</p>
+      </div>
+    </mat-card>
+    <mat-card class="stat-card revenue">
+      <mat-icon>attach_money</mat-icon>
+      <div class="stat-info">
+        <h3>{{ revenue | currency }}</h3>
+        <p>Revenue</p>
+      </div>
+    </mat-card>
+  </div>
+
+  <h2>Recent Orders</h2>
+
+  @if (recentOrders.length > 0) {
+    <table mat-table [dataSource]="recentOrders" class="orders-table">
+      <ng-container matColumnDef="id">
+        <th mat-header-cell *matHeaderCellDef>Order</th>
+        <td mat-cell *matCellDef="let order">#GP-{{ order.id }}</td>
+      </ng-container>
+      <ng-container matColumnDef="userEmail">
+        <th mat-header-cell *matHeaderCellDef>Customer</th>
+        <td mat-cell *matCellDef="let order">{{ order.userEmail }}</td>
+      </ng-container>
+      <ng-container matColumnDef="status">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let order">
+          <span class="status-badge" [style.background]="getStatusColor(order.status) + '18'" [style.color]="getStatusColor(order.status)">
+            {{ order.status }}
+          </span>
+        </td>
+      </ng-container>
+      <ng-container matColumnDef="totalAmount">
+        <th mat-header-cell *matHeaderCellDef>Total</th>
+        <td mat-cell *matCellDef="let order" class="col-total">{{ order.totalAmount | currency }}</td>
+      </ng-container>
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Date</th>
+        <td mat-cell *matCellDef="let order">{{ order.createdAt | date:'medium' }}</td>
+      </ng-container>
+
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+  } @else {
+    <div class="empty-orders">
+      <mat-icon>receipt_long</mat-icon>
+      <p>No orders yet</p>
+    </div>
+  }
+</div>

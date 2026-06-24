@@ -1,0 +1,197 @@
+<div class="checkout-page">
+  <!-- Step indicator -->
+  @if (step < 3) {
+    <div class="step-indicator">
+      <div class="step" [class.active]="step === 1" [class.done]="step > 1">
+        <span class="step-num">{{ step > 1 ? '✓' : '1' }}</span>
+        <span class="step-label">Delivery</span>
+      </div>
+      <div class="step-line" [class.active]="step > 1"></div>
+      <div class="step" [class.active]="step === 2">
+        <span class="step-num">2</span>
+        <span class="step-label">Payment</span>
+      </div>
+    </div>
+  }
+
+  <!-- Step 1: Delivery -->
+  @if (step === 1) {
+    <div class="checkout-layout">
+      <div class="form-section">
+        <h2>Delivery Information</h2>
+        <form [formGroup]="deliveryForm">
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Full Name</mat-label>
+              <input matInput formControlName="fullName">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Email</mat-label>
+              <input matInput formControlName="email" type="email">
+            </mat-form-field>
+          </div>
+          <div class="form-row">
+            <mat-form-field appearance="outline">
+              <mat-label>Phone</mat-label>
+              <input matInput formControlName="phone">
+            </mat-form-field>
+            <mat-form-field appearance="outline">
+              <mat-label>Postal Code</mat-label>
+              <input matInput formControlName="postalCode">
+            </mat-form-field>
+          </div>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Street Address</mat-label>
+            <input matInput formControlName="address">
+          </mat-form-field>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>City</mat-label>
+            <input matInput formControlName="city">
+          </mat-form-field>
+        </form>
+        <button class="btn-continue" (click)="goToPayment()">
+          Continue to Payment
+          <mat-icon>arrow_forward</mat-icon>
+        </button>
+      </div>
+
+      <div class="order-summary-side">
+        <h3>Order Summary</h3>
+        @for (item of cartItems; track item.product.id) {
+          <div class="summary-item">
+            <span class="item-name">{{ item.product.name }}</span>
+            <span class="item-qty">x{{ item.quantity }}</span>
+            <span class="item-price">{{ item.product.price * item.quantity | currency }}</span>
+          </div>
+        }
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="total-amount">{{ cartTotal | currency }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Step 2: Payment -->
+  @if (step === 2) {
+    <div class="checkout-layout">
+      <div class="form-section">
+        <h2>Payment Method</h2>
+
+        <div class="payment-options">
+          <label class="payment-card-option" [class.selected]="paymentMethod === 'card'" (click)="paymentMethod = 'card'">
+            <mat-radio-button value="card" [checked]="paymentMethod === 'card'"></mat-radio-button>
+            <div class="option-content">
+              <span class="option-icon">💳</span>
+              <div>
+                <strong>Credit / Debit Card</strong>
+                <p>Pay securely with your card</p>
+              </div>
+            </div>
+          </label>
+
+          <label class="payment-card-option" [class.selected]="paymentMethod === 'cash'" (click)="paymentMethod = 'cash'">
+            <mat-radio-button value="cash" [checked]="paymentMethod === 'cash'"></mat-radio-button>
+            <div class="option-content">
+              <span class="option-icon">💵</span>
+              <div>
+                <strong>Cash on Delivery</strong>
+                <p>Pay when your order arrives</p>
+              </div>
+            </div>
+          </label>
+        </div>
+
+        @if (paymentMethod === 'card') {
+          <div class="card-form">
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Card Number</mat-label>
+              <input matInput placeholder="1234 5678 9012 3456" maxlength="19" (input)="formatCardNumber($event)">
+              <mat-icon matSuffix>credit_card</mat-icon>
+            </mat-form-field>
+            <mat-form-field appearance="outline" class="full-width">
+              <mat-label>Cardholder Name</mat-label>
+              <input matInput placeholder="Name on card">
+            </mat-form-field>
+            <div class="form-row">
+              <mat-form-field appearance="outline">
+                <mat-label>Expiry (MM/YY)</mat-label>
+                <input matInput placeholder="MM/YY" maxlength="5" (input)="formatExpiry($event)">
+              </mat-form-field>
+              <mat-form-field appearance="outline">
+                <mat-label>CVV</mat-label>
+                <input matInput type="password" placeholder="•••" maxlength="4">
+              </mat-form-field>
+            </div>
+          </div>
+        }
+
+        @if (paymentMethod === 'cash') {
+          <div class="cash-info">
+            <mat-icon>info</mat-icon>
+            <p>You will pay <strong>{{ cartTotal | currency }}</strong> in cash when your order is delivered.</p>
+          </div>
+        }
+
+        <div class="step2-actions">
+          <button class="btn-back" (click)="step = 1">
+            <mat-icon>arrow_back</mat-icon> Back
+          </button>
+          <button class="btn-place-order" (click)="placeOrder()" [disabled]="processing">
+            @if (processing) {
+              Placing Order...
+            } @else {
+              Place Order — {{ cartTotal | currency }}
+            }
+          </button>
+        </div>
+      </div>
+
+      <div class="order-summary-side">
+        <h3>Order Summary</h3>
+        @for (item of cartItems; track item.product.id) {
+          <div class="summary-item">
+            <span class="item-name">{{ item.product.name }}</span>
+            <span class="item-qty">x{{ item.quantity }}</span>
+            <span class="item-price">{{ item.product.price * item.quantity | currency }}</span>
+          </div>
+        }
+        <div class="summary-total">
+          <span>Total</span>
+          <span class="total-amount">{{ cartTotal | currency }}</span>
+        </div>
+      </div>
+    </div>
+  }
+
+  <!-- Step 3: Confirmation -->
+  @if (step === 3) {
+    <div class="confirmation">
+      <div class="check-animation">
+        <svg viewBox="0 0 80 80">
+          <circle class="circle" cx="40" cy="40" r="36" />
+          <path class="check" d="M24 42 L35 53 L56 28" />
+        </svg>
+      </div>
+      <h1>Order Confirmed!</h1>
+      <p class="order-number">Order #{{ orderId }}</p>
+      <p class="delivery-info">Estimated delivery: <strong>3-5 business days</strong></p>
+
+      <div class="confirmed-items">
+        @for (item of cartItems; track item.product.id) {
+          <div class="confirmed-item">
+            <span>{{ item.product.name }}</span>
+            <span>x{{ item.quantity }}</span>
+            <span>{{ item.product.price * item.quantity | currency }}</span>
+          </div>
+        }
+        <div class="confirmed-total">
+          <strong>Total Paid</strong>
+          <strong>{{ cartTotal | currency }}</strong>
+        </div>
+      </div>
+
+      <a routerLink="/products" class="btn-continue-shopping">Continue Shopping</a>
+    </div>
+  }
+</div>

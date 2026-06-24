@@ -1,0 +1,87 @@
+<div class="admin-orders">
+  <div class="page-header">
+    <h1>Orders</h1>
+    <mat-form-field appearance="outline" class="filter-field">
+      <mat-label>Filter by Status</mat-label>
+      <mat-select [(ngModel)]="statusFilter" (selectionChange)="onStatusFilter()">
+        <mat-option value="">All Statuses</mat-option>
+        @for (s of statuses; track s) {
+          <mat-option [value]="s">{{ s }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <table mat-table [dataSource]="orders" class="data-table" multiTemplateDataRows>
+    <ng-container matColumnDef="id">
+      <th mat-header-cell *matHeaderCellDef>Order</th>
+      <td mat-cell *matCellDef="let o">#GP-{{ o.id }}</td>
+    </ng-container>
+    <ng-container matColumnDef="userEmail">
+      <th mat-header-cell *matHeaderCellDef>Customer</th>
+      <td mat-cell *matCellDef="let o">{{ o.userEmail }}</td>
+    </ng-container>
+    <ng-container matColumnDef="items">
+      <th mat-header-cell *matHeaderCellDef>Items</th>
+      <td mat-cell *matCellDef="let o">{{ o.items?.length || 0 }}</td>
+    </ng-container>
+    <ng-container matColumnDef="totalAmount">
+      <th mat-header-cell *matHeaderCellDef>Total</th>
+      <td mat-cell *matCellDef="let o" class="col-price">{{ o.totalAmount | currency }}</td>
+    </ng-container>
+    <ng-container matColumnDef="payment">
+      <th mat-header-cell *matHeaderCellDef>Payment</th>
+      <td mat-cell *matCellDef="let o">{{ o.stripePaymentStatus || 'N/A' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef>Status</th>
+      <td mat-cell *matCellDef="let o">
+        <span class="status-badge" [style.background]="getStatusColor(o.status) + '18'" [style.color]="getStatusColor(o.status)">{{ o.status }}</span>
+      </td>
+    </ng-container>
+    <ng-container matColumnDef="createdAt">
+      <th mat-header-cell *matHeaderCellDef>Date</th>
+      <td mat-cell *matCellDef="let o">{{ o.createdAt | date:'short' }}</td>
+    </ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef>Actions</th>
+      <td mat-cell *matCellDef="let o" class="actions-cell">
+        <button mat-icon-button (click)="toggleExpand(o.id)" class="expand-btn">
+          <mat-icon>{{ expandedOrderId === o.id ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
+        <mat-form-field appearance="outline" class="status-select">
+          <mat-select [value]="o.status" (selectionChange)="updateStatus(o, $event.value)">
+            @for (s of statuses; track s) {
+              <mat-option [value]="s">{{ s }}</mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      </td>
+    </ng-container>
+
+    <!-- Expanded row -->
+    <ng-container matColumnDef="expandedDetail">
+      <td mat-cell *matCellDef="let o" [attr.colspan]="displayedColumns.length">
+        @if (expandedOrderId === o.id) {
+          <div class="expanded-detail">
+            <h4>Order Items</h4>
+            @for (item of o.items; track item.id) {
+              <div class="detail-item">
+                <span class="item-name">{{ item.productName }}</span>
+                <span class="item-qty">x{{ item.quantity }}</span>
+                <span class="item-price">{{ item.unitPrice | currency }} each</span>
+                <span class="item-sub">{{ item.unitPrice * item.quantity | currency }}</span>
+              </div>
+            }
+          </div>
+        }
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="order-row"></tr>
+    <tr mat-row *matRowDef="let row; columns: ['expandedDetail'];" class="detail-row"></tr>
+  </table>
+
+  <mat-paginator [length]="totalElements" [pageSize]="size" [pageIndex]="page" [pageSizeOptions]="[5, 10, 25]" (page)="onPageChange($event)" showFirstLastButtons></mat-paginator>
+</div>

@@ -1,0 +1,49 @@
+.admin-users { padding: 32px; }
+
+.page-header {
+  display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; flex-wrap: wrap; gap: 16px;
+  h1 { font-size: 1.8rem; color: #1B4332; margin: 0; }
+}
+.header-actions { display: flex; gap: 12px; }
+.search-field { width: 240px; }
+.filter-field { width: 160px; }
+
+// Modal
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000;
+  display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+}
+.modal-content { background: white; border-radius: 16px; box-shadow: 0 16px 48px rgba(0,0,0,0.2); &.modal-small { width: 380px; } }
+.modal-body { padding: 20px 28px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 12px; padding: 16px 28px 24px; }
+.btn-cancel { padding: 10px 24px; background: none; border: 1px solid #ddd; border-radius: 8px; color: #666; cursor: pointer; }
+.btn-delete { padding: 10px 24px; background: #C0392B; color: white; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; &:hover { background: #a93226; } }
+.delete-icon { font-size: 48px; width: 48px; height: 48px; color: #C0392B; margin-bottom: 12px; }
+
+.data-table {
+  width: 100%; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  th { background: #1B4332 !important; color: white !important; font-weight: 600; font-size: 0.82rem; }
+  tr:nth-child(even) td { background: #faf8f4; }
+  tr:hover td { background: rgba(27,67,50,0.03); }
+}
+
+.col-name { font-weight: 600; color: #1A1A1A; white-space: nowrap; }
+.col-secondary { color: #6B6B6B; font-size: 0.88rem; max-width: 160px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.role-badge {
+  display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;
+  &.admin { background: rgba(45,106,79,0.12); color: #2D6A4F; }
+  &.customer { background: rgba(41,128,185,0.1); color: #2980B9; }
+}
+
+.status-pill {
+  display: inline-block; padding: 3px 10px; border-radius: 12px; font-size: 0.75rem; font-weight: 600;
+  &.active { background: rgba(45,106,79,0.1); color: #2D6A4F; }
+  &.inactive { background: rgba(192,57,43,0.1); color: #C0392B; }
+}
+
+.action-activate { color: #2D6A4F; }
+.action-deactivate { color: #E67E22; }
+.action-delete { color: #C0392B; }
+
+mat-paginator { margin-top: 16px; background: transparent; }

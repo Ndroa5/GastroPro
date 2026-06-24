@@ -1,0 +1,51 @@
+<section class="hero">
+  <div class="hero-texture"></div>
+  <div class="particles">
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+    <span class="particle"></span>
+  </div>
+  <div class="hero-content">
+    <h1 class="hero-title">Professional Kitchen<br>Equipment &amp; Ingredients</h1>
+    <p class="hero-sub">Curated selection of premium tools and ingredients for world-class kitchens.</p>
+    <a routerLink="/products" class="hero-btn">
+      Explore Collection
+    </a>
+  </div>
+  <div class="hero-divider"></div>
+</section>
+
+<section class="featured">
+  <div class="section-header">
+    <h2>Featured Products</h2>
+    <p>Hand-picked essentials for the modern professional kitchen</p>
+  </div>
+  <div class="products-grid">
+    @for (product of featuredProducts; track product.id; let i = $index) {
+      <div class="product-card" [routerLink]="['/products', product.id]" [style.animation-delay]="(i * 0.1) + 's'">
+        <div class="card-image">
+          <img [src]="product.imageUrl" [alt]="product.name" (error)="onImageError($event)">
+          <span class="card-category">{{ product.categoryName }}</span>
+        </div>
+        <div class="card-body">
+          <h3>{{ product.name }}</h3>
+          <div class="card-footer">
+            <span class="card-price">{{ product.price | currency }}</span>
+            <button class="btn-add" (click)="addToCart(product); $event.stopPropagation()">
+              <mat-icon>add_shopping_cart</mat-icon>
+            </button>
+          </div>
+        </div>
+        <div class="card-hover-bar"></div>
+      </div>
+    }
+  </div>
+  <div class="cta">
+    <a routerLink="/products" class="btn-view-all">View All Products</a>
+  </div>
+</section>

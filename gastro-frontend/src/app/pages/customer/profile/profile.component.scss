@@ -1,0 +1,70 @@
+.profile-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 40px 24px;
+  animation: fadeInUp 0.5s ease-out;
+
+  h1 { font-size: 2rem; color: #1B4332; margin-bottom: 32px; }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.profile-tabs {
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+
+  ::ng-deep .mat-mdc-tab-header {
+    background: #1B4332;
+  }
+
+  ::ng-deep .mdc-tab__text-label {
+    color: rgba(255,255,255,0.7) !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  ::ng-deep .mdc-tab--active .mdc-tab__text-label {
+    color: #D4A017 !important;
+  }
+
+  ::ng-deep .mdc-tab-indicator__content--underline {
+    border-color: #D4A017 !important;
+  }
+}
+
+.tab-content {
+  padding: 32px;
+}
+
+.form-row {
+  display: flex;
+  gap: 16px;
+  mat-form-field { flex: 1; }
+}
+
+.full-width { width: 100%; }
+
+.btn-save {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 32px;
+  background: #D4A017;
+  color: #1B4332;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+  &:hover { background: #e8b830; transform: scale(1.02); box-shadow: 0 4px 16px rgba(212,160,23,0.3); }
+  &:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+}
